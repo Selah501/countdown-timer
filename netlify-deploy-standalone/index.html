@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>501Timer - Free Online Countdown Timer & Productivity Tool</title>
+    <meta name="description" content="501Timer - The ultimate free countdown timer for productivity, workouts, cooking, and studying. Features Pomodoro technique, custom timers, and instant presets.">
+    <meta name="keywords" content="timer, countdown timer, productivity timer, pomodoro timer, study timer, workout timer, online timer, free timer">
+    <meta name="author" content="501Timer">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://501timer.com">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://501timer.com">
+    <meta property="og:title" content="501Timer - Free Online Countdown Timer">
+    <meta property="og:description" content="The ultimate free countdown timer for productivity, workouts, and studying. Start timing in seconds!">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://501timer.com">
+    <meta property="twitter:title" content="501Timer - Free Online Countdown Timer">
+    <meta property="twitter:description" content="The ultimate free countdown timer for productivity, workouts, and studying.">
+
+    <style>
+/* CSS Reset and Base Styles */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --accent-color: #f093fb;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    text-align: center;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding: 16px 0;
+}
+
+.nav-left {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.nav-btn:hover {
+    color: var(--text-primary);
+    background: var(--primary-color);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.brand {
+    text-align: center;
+    flex: 1;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 2px 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.controls-top {
+    display: flex;
+    gap: 8px;
+}
+
+.theme-toggle,
+.fullscreen-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.theme-toggle:hover,
+.fullscreen-btn:hover {
+    color: var(--text-primary);
+    background: var(--secondary-color);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Timer Display */
+.timer-display {
+    margin-bottom: 40px;
+}
+
+.time-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius);
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+.time-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.time-number {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.time-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.time-separator {
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    animation: blink 1s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 1; }
+    to { opacity: 0.3; }
+}
+
+/* Custom Input */
+.custom-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    backdrop-filter: blur(10px);
+}
+
+.input-group input {
+    width: 60px;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.set-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.set-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    background: var(--secondary-color);
+}
+
+/* Preset Section */
+.preset-section {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    text-align: center;
+}
+
+.preset-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.preset-btn {
+    padding: 12px 8px;
+    border: none;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 12px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.preset-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.preset-btn:hover::before {
+    left: 100%;
+}
+
+.preset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    background: var(--accent-color);
+    color: white;
+}
+
+.preset-btn:active {
+    transform: translateY(0);
+}
+
+.preset-btn.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    transform: translateY(-1px);
+}
+
+.preset-btn[title="Pomodoro Timer"] {
+    position: relative;
+}
+
+.preset-btn[title="Pomodoro Timer"]::after {
+    content: '🍅';
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 12px;
+}
+
+/* Control Buttons */
+.control-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn i {
+    font-size: 20px;
+}
+
+.start-btn {
+    background: var(--success-color);
+    color: white;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+}
+
+.start-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+}
+
+.pause-btn {
+    background: var(--warning-color);
+    color: white;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+}
+
+.pause-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+}
+
+.reset-btn {
+    background: var(--danger-color);
+    color: white;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+}
+
+.reset-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 30px rgba(239, 68, 68, 0.4);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background: var(--glass-bg);
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success-color), var(--accent-color));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+/* Status */
+.status {
+    font-size: 16px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 16px 24px;
+    background: var(--glass-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    margin-bottom: 32px;
+}
+
+/* Features */
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--glass-bg);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.feature-item i {
+    color: var(--primary-color);
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.feature-item span {
+    flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 16px;
+        max-width: 100%;
+    }
+
+    .header {
+        margin-bottom: 24px;
+        padding: 12px 0;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .nav-btn,
+    .theme-toggle,
+    .fullscreen-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .time-container {
+        padding: 20px 16px;
+        gap: 10px;
+    }
+
+    .time-number {
+        font-size: 42px;
+    }
+
+    .time-separator {
+        font-size: 32px;
+    }
+
+    .preset-buttons {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        max-width: 320px;
+    }
+
+    .preset-btn {
+        padding: 10px 6px;
+        font-size: 11px;
+        min-height: 40px;
+    }
+
+    .control-buttons {
+        gap: 12px;
+    }
+
+    .control-btn {
+        width: 70px;
+        height: 70px;
+        font-size: 11px;
+    }
+
+    .control-btn i {
+        font-size: 18px;
+    }
+
+    .custom-input {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .features {
+        max-width: 100%;
+    }
+
+    .feature-item {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 16px 12px;
+    }
+
+    .time-number {
+        font-size: 40px;
+    }
+
+    .time-separator {
+        font-size: 32px;
+    }
+
+    .control-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 10px;
+    }
+
+    .control-btn i {
+        font-size: 16px;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.timer-complete .time-container {
+    animation: pulse 0.5s ease-in-out 3;
+    border-color: var(--success-color);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+}
+
+.timer-running .time-separator {
+    animation: blink 1s ease-in-out infinite;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Focus States */
+.preset-btn:focus,
+.control-btn:focus,
+.set-btn:focus,
+.theme-toggle:focus,
+.lang-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+input:focus {
+    outline: none;
+}
+
+.input-group:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23667eea'/><text x='50' y='60' text-anchor='middle' fill='white' font-size='32' font-weight='bold'>501</text></svg>">
+
+    <!-- AdSense - Moved to end of head for better CSS loading -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2693712504195100"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-left">
+                <button class="nav-btn" id="backBtn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="nav-btn" id="forwardBtn" title="Go Forward">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="brand">
+                <h1 class="title">501Timer</h1>
+                <p class="subtitle">Productivity Timer</p>
+            </div>
+            <div class="controls-top">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="fullscreen-btn" id="fullscreenBtn" title="Fullscreen Mode">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Timer Display -->
+        <div class="timer-display">
+            <div class="time-container">
+                <div class="time-segment">
+                    <span class="time-number" id="minutes">00</span>
+                    <span class="time-label">MIN</span>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-segment">
+                    <span class="time-number" id="seconds">00</span>
+                    <span class="time-label">SEC</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Time Input -->
+        <div class="custom-input">
+            <div class="input-group">
+                <input type="number" id="customMinutes" min="0" max="99" placeholder="00" autocomplete="off">
+                <span class="input-label">MIN</span>
+            </div>
+            <div class="input-group">
+                <input type="number" id="customSeconds" min="0" max="59" placeholder="00" autocomplete="off">
+                <span class="input-label">SEC</span>
+            </div>
+            <button class="set-btn" id="setCustomTime">SET TIMER</button>
+        </div>
+
+        <!-- Quick Timer Presets -->
+        <div class="preset-section">
+            <h3 class="section-title">Quick Timers</h3>
+            <div class="preset-buttons">
+                <button class="preset-btn" data-minutes="60">60 MIN</button>
+                <button class="preset-btn" data-minutes="30">30 MIN</button>
+                <button class="preset-btn" data-minutes="25" title="Pomodoro Timer">25 MIN</button>
+                <button class="preset-btn" data-minutes="15">15 MIN</button>
+                <button class="preset-btn" data-minutes="5">5 MIN</button>
+                <button class="preset-btn" data-minutes="1">1 MIN</button>
+                <button class="preset-btn" data-seconds="30">30 SEC</button>
+            </div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="control-buttons">
+            <button class="control-btn start-btn" id="startBtn" title="Start Timer">
+                <i class="fas fa-play"></i>
+                <span>START</span>
+            </button>
+            <button class="control-btn pause-btn" id="pauseBtn" title="Pause Timer">
+                <i class="fas fa-pause"></i>
+                <span>PAUSE</span>
+            </button>
+            <button class="control-btn reset-btn" id="resetBtn" title="Reset Timer">
+                <i class="fas fa-redo"></i>
+                <span>RESET</span>
+            </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Status -->
+        <div class="status" id="status">
+            <span>Set your timer to get started</span>
+        </div>
+
+        <!-- Features Info -->
+        <div class="features">
+            <div class="feature-item">
+                <i class="fas fa-keyboard"></i>
+                <span>Keyboard: SPACE = Start/Pause | ESC = Reset</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-bell"></i>
+                <span>Sound & notification alerts when timer completes</span>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Works perfectly on mobile, tablet, and desktop</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for timer completion -->
+    <audio id="timerSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmMgBzuY5+7Adz4NNnvE89qRTQ0UY7Pp7J1NFAxLpdbuw3AiCjGP1fPPfC0GJHrI7N2QQAoVY7fo63BNFAxQsNfhyXEiCjGQ3fzfczYLI3bJ8dx/TQ0TYrTo7J9OFAxIoNjmwHAjCjmU1fLNeSsFJHrK7dyOPA0WZBJ03Z2OQU/OBhFVBQ1ZBQ2LBQ3aBQ3CBQ2ABQ3pBQ/FBg+DBw+GCA+RCQ3JCg3BCw3XDQ3KDw3IEg3IFA3REQ3QFw3QFA3PGg3PGQ3OHA3OGw3NGw3NGA3NGQ3NGQ3OGQ3PGQ3RGQ3SGQ3UGQ3WGQ3YGQ3bGQ3dGQ3fGQ3hGQ3kGQ3nGQ3pGQ3sGQ3vGQ3yGQ3zBQ3zBQ3zBQ3zBQ3zBQ3zBQ3zBQ3yBA3yBQ3yBQ3xBg3xBg3wBw3wCA3wCA3wCA3vCQ3vCg3uCw3uCw3tDQ3tDQ3sDg3sDg3rDw3qEQ3qEQ3oEg3oFQ3nFw3mGA3lGQ3kGw3jGw3iHA3hHQ3gHQ3eHg3dHw3cIA3aIg3ZIw3WJA3UJQ3SJg3PJg3NJw3KJw3HKA3EKA3BKQ2+Kg27Kg23Kg2zKw2vKw2rLA2nLA2jLQ2dLg2YLw2ULw2OMA2JMQ2EMg2AMg33Mw3yNA3tNA3oNQ3jNQ3eNg3ZNw3UNw3POA3KOA3FOQ3AOQ38OQ32OQ3xOg3sOg3nOw3iOw3cPA3XPA3SPA3MPA3GPA3BPQ28PQ23PQ2xPg2rPg2lPw2fPw2ZQA2SQQ2NQQ2GQg2AQg14Qw1yRA1rRQ1kRg1dRg1WRw1QRw1JRA1GHFo==" type="audio/wav">
+    </audio>
+
+    <script>
+class CountdownTimer {
+    constructor() {
+        this.timer = null;
+        this.totalSeconds = 0;
+        this.remainingSeconds = 0;
+        this.isRunning = false;
+        this.isPaused = false;
+        this.currentTheme = 'dark';
+        this.activePreset = null;
+        this.isFullscreen = false;
+
+        this.initializeElements();
+        this.attachEventListeners();
+        this.loadSettings();
+        this.updateDisplay();
+        this.updateButtons();
+        this.updateNavigationButtons();
+    }
+
+    initializeElements() {
+        // Timer display elements
+        this.minutesDisplay = document.getElementById('minutes');
+        this.secondsDisplay = document.getElementById('seconds');
+        this.progressBar = document.getElementById('progressBar');
+        this.status = document.getElementById('status');
+
+        // Control elements
+        this.startBtn = document.getElementById('startBtn');
+        this.pauseBtn = document.getElementById('pauseBtn');
+        this.resetBtn = document.getElementById('resetBtn');
+
+        // Custom input elements
+        this.customMinutes = document.getElementById('customMinutes');
+        this.customSeconds = document.getElementById('customSeconds');
+        this.setCustomBtn = document.getElementById('setCustomTime');
+
+        // Preset buttons
+        this.presetButtons = document.querySelectorAll('.preset-btn');
+
+        // Navigation and utility buttons
+        this.backBtn = document.getElementById('backBtn');
+        this.forwardBtn = document.getElementById('forwardBtn');
+        this.themeToggle = document.getElementById('themeToggle');
+        this.fullscreenBtn = document.getElementById('fullscreenBtn');
+
+        // Audio element
+        this.timerSound = document.getElementById('timerSound');
+    }
+
+    attachEventListeners() {
+        // Control button listeners
+        this.startBtn.addEventListener('click', () => this.startTimer());
+        this.pauseBtn.addEventListener('click', () => this.pauseTimer());
+        this.resetBtn.addEventListener('click', () => this.resetTimer());
+
+        // Custom time setting
+        this.setCustomBtn.addEventListener('click', () => this.setCustomTime());
+        this.customMinutes.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.setCustomTime();
+        });
+        this.customSeconds.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.setCustomTime();
+        });
+
+        // Preset button listeners
+        this.presetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const minutes = parseInt(btn.dataset.minutes) || 0;
+                const seconds = parseInt(btn.dataset.seconds) || 0;
+                const totalSeconds = (minutes * 60) + seconds;
+                this.setPresetTimer(totalSeconds, btn);
+            });
+        });
+
+        // Navigation buttons
+        this.backBtn.addEventListener('click', () => this.goBack());
+        this.forwardBtn.addEventListener('click', () => this.goForward());
+
+        // Utility buttons
+        this.themeToggle.addEventListener('click', () => this.toggleTheme());
+        this.fullscreenBtn.addEventListener('click', () => this.toggleFullscreen());
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (this.isRunning && !this.isPaused) {
+                    this.pauseTimer();
+                } else if (this.remainingSeconds > 0) {
+                    this.startTimer();
+                }
+            } else if (e.code === 'Escape') {
+                this.resetTimer();
+            } else if (e.code === 'F11') {
+                e.preventDefault();
+                this.toggleFullscreen();
+            }
+        });
+
+        // Fullscreen change events
+        document.addEventListener('fullscreenchange', () => this.updateFullscreenButton());
+        document.addEventListener('mozfullscreenchange', () => this.updateFullscreenButton());
+        document.addEventListener('webkitfullscreenchange', () => this.updateFullscreenButton());
+        document.addEventListener('msfullscreenchange', () => this.updateFullscreenButton());
+    }
+
+    loadSettings() {
+        // Load theme
+        const savedTheme = localStorage.getItem('501timer-theme') || 'dark';
+        this.setTheme(savedTheme);
+    }
+
+    saveSettings() {
+        localStorage.setItem('501timer-theme', this.currentTheme);
+    }
+
+    setTimer(seconds) {
+        if (this.isRunning) {
+            this.stopTimer();
+        }
+
+        this.totalSeconds = seconds;
+        this.remainingSeconds = seconds;
+        this.updateDisplay();
+        this.updateProgress();
+        this.updateStatus('ready');
+        this.updateButtons();
+    }
+
+    setPresetTimer(totalSeconds, buttonElement) {
+        // Clear previous active preset
+        this.presetButtons.forEach(btn => btn.classList.remove('active'));
+
+        // Set new active preset
+        buttonElement.classList.add('active');
+        this.activePreset = buttonElement;
+
+        // Set the timer
+        this.setTimer(totalSeconds);
+    }
+
+    startTimer() {
+        if (this.remainingSeconds <= 0) {
+            this.updateStatus('noTime');
+            this.shakeContainer();
+            return;
+        }
+
+        this.isRunning = true;
+        this.isPaused = false;
+        this.updateButtons();
+        this.updateStatus('running');
+        document.body.classList.add('timer-running');
+
+        this.timer = setInterval(() => {
+            this.remainingSeconds--;
+            this.updateDisplay();
+            this.updateProgress();
+
+            if (this.remainingSeconds <= 0) {
+                this.completeTimer();
+            }
+        }, 1000);
+    }
+
+    pauseTimer() {
+        if (!this.isRunning) return;
+
+        this.isPaused = true;
+        this.isRunning = false;
+        clearInterval(this.timer);
+        this.updateButtons();
+        this.updateStatus('paused');
+        document.body.classList.remove('timer-running');
+    }
+
+    resetTimer() {
+        this.stopTimer();
+
+        if (this.activePreset) {
+            // If there's an active preset, reset to that time
+            const minutes = parseInt(this.activePreset.dataset.minutes) || 0;
+            const seconds = parseInt(this.activePreset.dataset.seconds) || 0;
+            this.totalSeconds = (minutes * 60) + seconds;
+            this.remainingSeconds = this.totalSeconds;
+        } else if (this.totalSeconds > 0) {
+            // Reset to the original set time
+            this.remainingSeconds = this.totalSeconds;
+        } else {
+            // No time set, clear everything
+            this.remainingSeconds = 0;
+            this.totalSeconds = 0;
+            this.clearActivePreset();
+        }
+
+        this.updateDisplay();
+        this.updateProgress();
+        this.updateStatus(this.totalSeconds > 0 ? 'ready' : 'initial');
+        this.updateButtons();
+        document.body.classList.remove('timer-running', 'timer-complete');
+    }
+
+    stopTimer() {
+        this.isRunning = false;
+        this.isPaused = false;
+        clearInterval(this.timer);
+        this.updateButtons();
+    }
+
+    completeTimer() {
+        this.stopTimer();
+        this.remainingSeconds = 0;
+        this.updateDisplay();
+        this.updateProgress();
+        this.updateStatus('complete');
+
+        // Visual feedback
+        document.body.classList.add('timer-complete');
+        document.body.classList.remove('timer-running');
+
+        // Play sound
+        this.playCompletionSound();
+
+        // Show notification if permitted
+        this.showNotification();
+
+        // Vibrate if supported
+        if (navigator.vibrate) {
+            navigator.vibrate([200, 100, 200]);
+        }
+    }
+
+    setCustomTime() {
+        const minutes = parseInt(this.customMinutes.value) || 0;
+        const seconds = parseInt(this.customSeconds.value) || 0;
+
+        if (minutes === 0 && seconds === 0) {
+            this.shakeContainer();
+            return;
+        }
+
+        // Clear active preset when setting custom time
+        this.clearActivePreset();
+
+        const totalSeconds = (minutes * 60) + seconds;
+        this.setTimer(totalSeconds);
+
+        // Clear inputs
+        this.customMinutes.value = '';
+        this.customSeconds.value = '';
+    }
+
+    clearActivePreset() {
+        if (this.activePreset) {
+            this.activePreset.classList.remove('active');
+            this.activePreset = null;
+        }
+        this.presetButtons.forEach(btn => btn.classList.remove('active'));
+    }
+
+    updateDisplay() {
+        const minutes = Math.floor(this.remainingSeconds / 60);
+        const seconds = this.remainingSeconds % 60;
+
+        this.minutesDisplay.textContent = minutes.toString().padStart(2, '0');
+        this.secondsDisplay.textContent = seconds.toString().padStart(2, '0');
+
+        // Update document title
+        if (this.isRunning) {
+            document.title = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} - 501Timer`;
+        } else {
+            document.title = '501Timer - Free Online Countdown Timer & Productivity Tool';
+        }
+    }
+
+    updateProgress() {
+        if (this.totalSeconds === 0) {
+            this.progressBar.style.width = '0%';
+            return;
+        }
+
+        const progress = ((this.totalSeconds - this.remainingSeconds) / this.totalSeconds) * 100;
+        this.progressBar.style.width = `${progress}%`;
+    }
+
+    updateButtons() {
+        // Start button: enabled when timer is not running and has time
+        this.startBtn.disabled = this.isRunning || this.remainingSeconds <= 0;
+
+        // Pause button: enabled only when timer is running
+        this.pauseBtn.disabled = !this.isRunning;
+
+        // Reset button: enabled when there's any time set or timer has been used
+        this.resetBtn.disabled = this.totalSeconds <= 0 && this.remainingSeconds <= 0;
+
+        // Update button text based on state
+        if (this.remainingSeconds <= 0 && this.totalSeconds <= 0) {
+            this.startBtn.disabled = true;
+        }
+    }
+
+    updateStatus(state) {
+        const statusMessages = {
+            initial: 'Set your timer to get started',
+            ready: 'Press START to begin countdown',
+            running: 'Timer is running...',
+            paused: 'Timer paused - press START to continue',
+            complete: 'Time completed! 🎉',
+            noTime: 'Please set a timer first'
+        };
+
+        const message = statusMessages[state] || statusMessages['initial'];
+        this.status.textContent = message;
+    }
+
+    toggleTheme() {
+        this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
+        this.setTheme(this.currentTheme);
+        this.saveSettings();
+    }
+
+    setTheme(theme) {
+        this.currentTheme = theme;
+        document.body.setAttribute('data-theme', theme);
+
+        const icon = this.themeToggle.querySelector('i');
+        if (theme === 'dark') {
+            icon.className = 'fas fa-sun';
+        } else {
+            icon.className = 'fas fa-moon';
+        }
+    }
+
+    goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+            this.updateNavigationButtons();
+        }
+    }
+
+    goForward() {
+        window.history.forward();
+        this.updateNavigationButtons();
+    }
+
+    updateNavigationButtons() {
+        // Note: Modern browsers don't allow checking if forward/back are available
+        // So we'll enable both buttons but they'll only work if history exists
+        this.backBtn.disabled = false;
+        this.forwardBtn.disabled = false;
+    }
+
+    toggleFullscreen() {
+        if (!this.isFullscreen) {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            } else if (document.documentElement.mozRequestFullScreen) {
+                document.documentElement.mozRequestFullScreen();
+            } else if (document.documentElement.webkitRequestFullscreen) {
+                document.documentElement.webkitRequestFullscreen();
+            } else if (document.documentElement.msRequestFullscreen) {
+                document.documentElement.msRequestFullscreen();
+            }
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.mozCancelFullScreen) {
+                document.mozCancelFullScreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+        }
+    }
+
+    updateFullscreenButton() {
+        this.isFullscreen = !!(document.fullscreenElement ||
+                              document.mozFullScreenElement ||
+                              document.webkitFullscreenElement ||
+                              document.msFullscreenElement);
+
+        const icon = this.fullscreenBtn.querySelector('i');
+        if (this.isFullscreen) {
+            icon.className = 'fas fa-compress';
+            this.fullscreenBtn.title = 'Exit Fullscreen';
+        } else {
+            icon.className = 'fas fa-expand';
+            this.fullscreenBtn.title = 'Fullscreen Mode';
+        }
+    }
+
+    getCurrentState() {
+        if (this.remainingSeconds <= 0 && this.totalSeconds > 0) return 'complete';
+        if (this.isRunning) return 'running';
+        if (this.isPaused) return 'paused';
+        if (this.totalSeconds > 0) return 'ready';
+        return 'initial';
+    }
+
+    shakeContainer() {
+        const container = document.querySelector('.container');
+        container.style.animation = 'shake 0.5s ease-in-out';
+        setTimeout(() => {
+            container.style.animation = '';
+        }, 500);
+    }
+
+    playCompletionSound() {
+        try {
+            this.timerSound.currentTime = 0;
+            this.timerSound.play().catch(e => {
+                console.log('Could not play sound:', e);
+            });
+        } catch (e) {
+            console.log('Sound not available:', e);
+        }
+    }
+
+    showNotification() {
+        if ('Notification' in window) {
+            if (Notification.permission === 'granted') {
+                new Notification('501Timer Completed! 🎉', {
+                    body: 'Your countdown timer has finished. Time to check your progress!',
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2310b981"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>',
+                    badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23667eea"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="32" font-weight="bold">501</text></svg>'
+                });
+            } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        this.showNotification();
+                    }
+                });
+            }
+        }
+    }
+}
+
+// Initialize the countdown timer when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new CountdownTimer();
+
+    // Request notification permission on user interaction
+    document.addEventListener('click', () => {
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    }, { once: true });
+});
+
+// Service Worker registration for PWA features (optional)
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+                console.log('SW registered: ', registration);
+            })
+            .catch(registrationError => {
+                console.log('SW registration failed: ', registrationError);
+            });
+    });
+}
+    </script>
+</body>
+</html>

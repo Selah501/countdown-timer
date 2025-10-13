@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(start index.html)",
+      "WebSearch",
+      "Bash(dir)",
+      "Bash(where 7z)",
+      "Bash(where winrar)",
+      "Bash(tar:*)",
+      "Bash(powershell:*)",
+      "Bash(cscript:*)",
+      "Bash(xcopy:*)",
+      "Bash(dir temp_for_zip)",
+      "Bash(dir:*)",
+      "Bash(tree:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
